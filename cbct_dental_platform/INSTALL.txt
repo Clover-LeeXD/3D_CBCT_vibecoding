@@ -1,0 +1,28 @@
+CBCT Dental Platform — setup
+
+1) Python 3.10+ and PyTorch
+   Install PyTorch with CUDA from https://pytorch.org if you want GPU inference.
+
+2) Backend
+   cd cbct_dental_platform\backend
+   pip install -r requirements.txt
+
+3) nnU-Net weights (Zenodo)
+   Download Dataset112_DentalSegmentator_v100 from:
+   https://zenodo.org/records/10829675
+   Unzip so you have:
+   <NNUNET_RESULTS_FOLDER>\Dataset112_DentalSegmentator_v100\nnUNetTrainer__nnUNetPlans__3d_fullres\fold_0\checkpoint_final.pth
+   Set environment variable NNUNET_RESULTS_FOLDER to the folder that CONTAINS the Dataset112_DentalSegmentator_v100 directory (nnU-Net also expects nnUNet_results to point there; the backend sets nnUNet_results from this value during inference).
+
+4) Run API
+   python run.py
+   Health: http://127.0.0.1:5000/api/health
+
+5) Frontend (Node.js 18+)
+   cd cbct_dental_platform\frontend
+   npm install
+   npm run dev
+   Vite proxies /api to http://127.0.0.1:5000
+
+DentalSegmentator labels: upper_skull, mandible, upper_teeth, lower_teeth, mandibular_canal.
+Maxilla is approximated by the model's upper_skull class; mandible is explicit.

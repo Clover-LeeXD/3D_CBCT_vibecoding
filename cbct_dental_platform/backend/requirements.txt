@@ -1,0 +1,25 @@
+# Core API
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+werkzeug>=3.0.0
+
+# Medical imaging
+SimpleITK>=2.3.0
+nibabel>=5.2.0
+pydicom>=2.4.0
+monai>=1.3.0
+
+# Deep learning / nnU-Net (install torch with CUDA from pytorch.org for GPU)
+torch>=2.1.0
+nnunetv2>=2.5.0
+
+# Numerics & segmentation utilities
+numpy>=1.24.0
+scipy>=1.11.0
+scikit-image>=0.22.0
+Pillow>=10.0.0
+
+# 3D mesh export
+pyvista>=0.43.0
+vtk>=9.3.0
